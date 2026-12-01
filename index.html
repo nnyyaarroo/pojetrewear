@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REWEAR | Mode Seconde Main à Maurice</title>
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icônes FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="img/LOGO.jpeg">
+
+    <style>
+        /* =========================================
+           1. VARIABLES & PALETTE DU LOGO REWEAR
+           ========================================= */
+        :root {
+            --bg-cream: #F9F6F0;
+            --bg-cream-dark: #EFECE4;
+            --olive-primary: #5C674B;
+            --olive-dark: #434C36;
+            --olive-light: #E6EAE0;
+            --kraft-accent: #C4A47C;
+            --text-dark: #252920;
+            --text-muted: #646B5C;
+            --white: #FFFFFF;
+            --footer-slate: #434E54;
+            --footer-bottom: #384247;
+            --shadow-soft: 0 12px 32px rgba(67, 76, 54, 0.08);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* =========================================
+           2. HEADER / NAVIGATION
+           ========================================= */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(249, 246, 240, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(92, 103, 75, 0.12);
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+            flex-shrink: 0;
+        }
+
+        .logo-img {
+            width: clamp(38px, 4vw, 48px);
+            height: clamp(38px, 4vw, 48px);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--olive-primary);
+            background-color: var(--bg-cream);
+        }
+
+        .logo-wordmark {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 2vw, 1.55rem);
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        .logo-wordmark span {
+            color: var(--olive-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: clamp(16px, 2.5vw, 32px);
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--olive-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .cart-trigger {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            padding: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        .cart-trigger:hover {
+            transform: scale(1.08);
+            color: var(--olive-primary);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -2px;
+            right: -6px;
+            background-color: var(--olive-primary);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            min-width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cart-badge.bump {
+            transform: scale(1.35);
+        }
+
+        .btn-primary {
+            background-color: var(--olive-primary);
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--olive-dark);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================
+           3. HERO / BIENVENUE
+           ========================================= */
+        .hero {
+            padding: clamp(32px, 5vw, 64px) 5% clamp(48px, 7vw, 80px);
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: clamp(28px, 4vw, 48px);
+            align-items: center;
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--olive-light);
+            color: var(--olive-dark);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.2vw, 3.4rem);
+            line-height: 1.15;
+            color: var(--text-dark);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--olive-primary);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 540px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--olive-primary);
+            border: 1.5px solid var(--olive-primary);
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--olive-primary);
+            color: var(--white);
+        }
+
+        .hero-image-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 6px solid var(--white);
+        }
+
+        .hero-image-card img {
+            width: 100%;
+            height: clamp(260px, 38vw, 440px);
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-price-pill {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            max-width: 280px;
+            background-color: rgba(249, 246, 240, 0.96);
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-left: 4px solid var(--olive-primary);
+        }
+
+        .hero-price-pill strong {
+            display: block;
+            color: var(--olive-dark);
+            font-size: 0.98rem;
+        }
+
+        .hero-price-pill span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           4. CARROUSEL 3D
+           ========================================= */
+        .showcase-section {
+            background-color: #1F241B;
+            color: var(--white);
+            padding: clamp(56px, 7vw, 85px) 4% clamp(60px, 7vw, 90px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .showcase-section h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            margin-bottom: 10px;
+            color: var(--bg-cream);
+        }
+
+        .showcase-subtitle {
+            color: #B8C0AE;
+            font-size: clamp(0.9rem, 1.2vw, 0.98rem);
+            max-width: 600px;
+            margin: 0 auto 36px;
+            padding: 0 10px;
+        }
+
+        .carousel-stage {
+            position: relative;
+            height: clamp(330px, 44vw, 410px);
+            max-width: 1200px;
+            margin: 0 auto;
+            perspective: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: pan-y;
+        }
+
+        .carousel-card {
+            position: absolute;
+            width: clamp(200px, 26vw, 260px);
+            height: clamp(295px, 39vw, 370px);
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: var(--bg-cream);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
+                        opacity 0.55s ease,
+                        filter 0.55s ease;
+            cursor: pointer;
+            user-select: none;
+            border: 2px solid rgba(255,255,255,0.12);
+        }
+
+        .carousel-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(24, 28, 20, 0.92) 0%, rgba(24, 28, 20, 0.2) 55%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 18px;
+            text-align: left;
+        }
+
+        .card-category {
+            color: var(--kraft-accent);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 1.5vw, 1.25rem);
+            color: var(--white);
+            margin-bottom: 4px;
+            line-height: 1.25;
+        }
+
+        .card-price {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--bg-cream);
+        }
+
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 26px;
+        }
+
+        .nav-circle-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(249, 246, 240, 0.28);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--bg-cream);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .nav-circle-btn:hover {
+            background: var(--olive-primary);
+            border-color: var(--olive-primary);
+        }
+
+        .btn-add-center {
+            background-color: var(--olive-primary);
+            color: var(--white);
+            border: 2px solid var(--kraft-accent);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: clamp(0.85rem, 1.1vw, 0.95rem);
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 100%;
+            box-shadow: 0 8px 25px rgba(92, 103, 75, 0.5);
+            transition: all 0.25s ease;
+        }
+
+        .btn-add-center:hover:not(:disabled) {
+            background-color: var(--kraft-accent);
+            color: var(--text-dark);
+            transform: scale(1.04);
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 22px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 24px;
+            border-radius: 6px;
+            background: var(--kraft-accent);
+        }
+
+        /* =========================================
+           5. CORPS / OUR STORY
+           ========================================= */
+        .story-section {
+            padding: clamp(56px, 7vw, 90px) 5%;
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: clamp(24px, 3vw, 32px);
+            align-items: stretch;
+        }
+
+        .story-photo-wrapper {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            min-height: 320px;
+            background-color: var(--olive-light);
+        }
+
+        .story-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .story-cards-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .story-card {
+            background-color: var(--white);
+            padding: clamp(22px, 3vw, 34px);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(92, 103, 75, 0.08);
+        }
+
+        .story-card h2 {
+            font-size: clamp(1.7rem, 2.8vw, 2.1rem);
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .story-subtitle {
+            color: var(--olive-primary);
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .story-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .story-subgrid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+        }
+
+        .mission-list {
+            list-style: none;
+            margin-top: 14px;
+        }
+
+        .mission-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .mission-list i {
+            color: var(--olive-primary);
+            background: var(--olive-light);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .stats-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 22px;
+        }
+
+        .stat-item .stat-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+            font-weight: 700;
+            color: var(--olive-primary);
+            line-height: 1.1;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .team-banner {
+            margin-top: 32px;
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: clamp(22px, 3vw, 32px) clamp(20px, 3.5vw, 36px);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-left: 6px solid var(--olive-primary);
+        }
+
+        .team-banner h3 {
+            font-size: clamp(1.2rem, 2vw, 1.45rem);
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .team-banner p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .team-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .team-pill {
+            background-color: var(--bg-cream);
+            border: 1px solid rgba(92, 103, 75, 0.25);
+            color: var(--olive-dark);
+            padding: 7px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           6. FOOTER
+           ========================================= */
+        footer {
+            background-color: var(--footer-slate);
+            color: var(--white);
+            padding-top: 56px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 5% 48px;
+            display: grid;
+            grid-template-columns: 0.8fr 1.1fr 1.1fr;
+            gap: 36px;
+        }
+
+        .footer-brand img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 3px solid var(--bg-cream);
+            object-fit: cover;
+            margin-bottom: 14px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: #D0D7DA;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            color: #A8C4B8;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 20px;
+        }
+
+        .footer-links-grid a {
+            color: #E8ECEE;
+            text-decoration: none;
+            font-size: 0.93rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links-grid a:hover {
+            color: var(--kraft-accent);
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list a,
+        .contact-list a:visited,
+        .contact-list a:hover,
+        .contact-list a:active {
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.93rem;
+            color: #E8ECEE;
+            word-break: break-word;
+        }
+
+        .footer-btn {
+            display: inline-block;
+            margin-top: 8px;
+            background-color: #5A676E;
+            color: var(--white);
+            padding: 11px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.25s ease;
+        }
+
+        .footer-btn:hover {
+            background-color: var(--olive-primary);
+        }
+
+        .footer-bottom {
+            background-color: var(--footer-bottom);
+            padding: 18px 5%;
+        }
+
+        .footer-bottom-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.85rem;
+            color: #CBD2D6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icons a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #4D5960;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.25s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--olive-primary);
+        }
+
+        /* =========================================
+           7. TIROIR PANIER & NOTIFICATION TOAST
+           ========================================= */
+        .cart-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 1999;
+            display: none;
+        }
+
+        .cart-drawer-backdrop.open {
+            display: block;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 390px;
+            height: 100dvh;
+            background-color: var(--bg-cream);
+            z-index: 2000;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.18);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s ease;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            background-color: var(--olive-primary);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--white);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .cart-item img {
+            width: 54px;
+            height: 66px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.92rem;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-item-info span {
+            font-size: 0.84rem;
+            color: var(--olive-primary);
+            font-weight: 700;
+        }
+
+        .remove-item-btn {
+            background: none;
+            border: none;
+            color: #B85C5C;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 6px;
+        }
+
+        .cart-footer {
+            padding: 18px;
+            background: var(--white);
+            border-top: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.08rem;
+            margin-bottom: 14px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background-color: var(--olive-dark);
+            color: var(--white);
+            padding: 11px 20px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            max-width: 92vw;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            z-index: 3000;
+            transition: transform 0.35s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* =========================================
+           8. ADAPTATION MULTI-ÉCRANS (RESPONSIVE)
+           ========================================= */
+        @media (max-width: 960px) {
+            .hero, .story-grid, .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .story-subgrid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .stats-card {
+                flex-direction: row;
+                justify-content: space-around;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .header-actions .btn-primary {
+                padding: 8px 14px;
+                font-size: 0.84rem;
+            }
+            .footer-links-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-card {
+                flex-direction: column;
+            }
+            .footer-bottom-inner {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         HEADER / TOP BAR
+         ========================================= -->
+    <header>
+        <a href="#" class="logo-link">
+            <img src="img/LOGO.jpeg" alt="Logo REWEAR" class="logo-img">
+            <div class="logo-wordmark">REWEAR<span>.</span></div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#notre-histoire">Le Concept</a></li>
+            <li><a href="#notre-equipe">Notre Équipe</a></li>
+            <li><a href="#catalogue">Catalogue</a></li>
+            <li><a href="#contact">Revendre</a></li>
+        </ul>
+
+        <div class="header-actions">
+            <button class="cart-trigger" id="openCartBtn" aria-label="Ouvrir le panier">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+            <a href="#catalogue" class="btn-primary">Acheter</a>
+        </div>
+    </header>
+
+    <!-- =========================================
+         SECTION BIENVENUE
+         ========================================= -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <i class="fa-solid fa-leaf"></i> Pre-Loved & authentic Clothes • Île Maurice
+            </div>
+            <h1>Donnez une <span>seconde vie</span> à la mode, à prix doux.</h1>
+            <p>
+                <strong>REWEAR</strong> est votre boutique en ligne à Maurice dédiée aux vêtements de seconde main soigneusement sélectionnés. Habillez-vous avec style entre <strong>150 Rs et 300 Rs</strong> tout en réduisant le gaspillage textile.
+            </p>
+            <div class="hero-cta-group">
+                <a href="#catalogue" class="btn-primary">Découvrir</a>
+                <a href="#notre-histoire" class="btn-outline">Notre histoire</a>
+            </div>
+        </div>
+
+        <div class="hero-image-card">
+            <img src="img/article_seconde_main_3.jpg" alt="Vêtements seconde main sur cintre">
+            <div class="hero-price-pill">
+                <strong>Gamme unique : 150 – 300 Rs</strong>
+                <span>Qualité contrôlée • Pièces uniques</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         CARROUSEL 3D (11 ARTICLES)
+         ========================================= -->
+    <section class="showcase-section" id="catalogue">
+        <h2>Sélection de la Semaine</h2>
+        <p class="showcase-subtitle">
+            Faites défiler nos pièces disponibles et ajouter vos choix d'article à votre panier.
+        </p>
+
+        <div class="carousel-stage" id="carouselStage">
+            <!-- Les 11 cartes sont générées dynamiquement par JavaScript -->
+        </div>
+
+        <div class="carousel-controls">
+            <button class="nav-circle-btn" id="prevBtn" aria-label="Article précédent">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <button class="btn-add-center" id="centerAddToCartBtn">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span id="centerBtnLabel">Ajouter au panier</span>
+            </button>
+
+            <button class="nav-circle-btn" id="nextBtn" aria-label="Article suivant">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- =========================================
+         CORPS / OUR STORY
+         ========================================= -->
+    <section class="story-section" id="notre-histoire">
+        <div class="story-grid">
+            <div class="story-photo-wrapper">
+                <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=900&q=80" alt="Équipe et sélection REWEAR">
+            </div>
+
+            <div class="story-cards-column">
+                <div class="story-card">
+                    <h2>Notre Histoire</h2>
+                    <span class="story-subtitle">REWEAR — Boutique de Seconde Main en Ligne</span>
+                    <p>
+                        <strong>REWEAR</strong> est né d'un constat simple : de nombreux vêtements encore en excellent état dorment dans nos armoires alors que le coût des vêtements neufs ne cesse d'augmenter.
+                    </p>
+                    <p>
+                        Notre concept repose sur la <strong>collecte, le tri rigoureux, le nettoyage et la revente en ligne</strong> de pièces uniques. Notre positionnement s'articule autour de trois valeurs fondamentales : <strong>l'accessibilité, la qualité et la responsabilité</strong>.
+                    </p>
+                </div>
+
+                <div class="story-subgrid">
+                    <div class="story-card">
+                        <h3 style="color: var(--olive-primary); margin-bottom: 10px;">Notre Mission</h3>
+                        <p style="font-size: 0.88rem;">Rendre la mode durable accessible aux étudiants, jeunes actifs et passionnés de style à Maurice :</p>
+                        <ul class="mission-list">
+                            <li><i class="fa-solid fa-check"></i> Réduire le gaspillage textile</li>
+                            <li><i class="fa-solid fa-check"></i> Offrir une seconde vie aux vêtements</li>
+                            <li><i class="fa-solid fa-check"></i> Permettre aux particuliers de revendre</li>
+                        </ul>
+                    </div>
+
+                    <div class="story-card stats-card">
+                        <div class="stat-item">
+                            <div class="stat-number">150–300 Rs</div>
+                            <div class="stat-label">Fourchette de prix accessible</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Articles inspectés & préparés</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-banner" id="notre-equipe">
+            <div>
+                <h3>L'Équipe Fondatrice REWEAR</h3>
+                <p>Projet entrepreneurial mené avec passion pour une consommation plus responsable.</p>
+            </div>
+            <div class="team-pills">
+                <span class="team-pill">Christina Indira</span>
+                <span class="team-pill">José Antonio</span>
+                <span class="team-pill">Marie Olivia</span>
+                <span class="team-pill">Mirantsoa Vaniala</span>
+                <span class="team-pill">Ny Aro</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="img/LOGO.jpeg" alt="Logo REWEAR">
+                <p>Pre-Loved & authentic Clothes. La mode circulaire accessible à tous à l'Île Maurice.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Liens Rapides</h4>
+                <div class="footer-links-grid">
+                    <a href="#notre-histoire">Notre Histoire</a>
+                    <a href="#catalogue">Catalogue</a>
+                    <a href="#notre-equipe">Notre Équipe</a>
+                    <a href="https://wa.me/261322517017">Revendre vos habits</a>
+                    <a href="#notre-histoire">Engagements Éco</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact & Commande</h4>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-phone"></i> <a href="tel:+261322517017">+261 32 25 170 17</a></li>
+                    <li><i class="fa-regular fa-envelope"></i><a href="https://mail.google.com/mail/?view=cm&fs=1&to=olinjanaharynyaro@gmail.com">contact@rewear.mu</a></li>
+                    <li><i class="fa-solid fa-location-dot"></i> Quatre Bornes / Port-Louis, Île Maurice</li>
+                </ul>
+                <a href="#catalogue" class="footer-btn">Explorer la boutique</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <div>Copyright © 2026 REWEAR — Tous droits réservés.</div>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://vt.tiktok.com/ZSprX6NmJ/" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://wa.me/261322517017" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         TIROIR PANIER LATÉRAL & TOAST
+         ========================================= -->
+    <div class="cart-drawer-backdrop" id="cartBackdrop"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Votre Panier (<span id="drawerCount">0</span>)</h3>
+            <button class="close-cart" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <p style="text-align:center; color: var(--text-muted); margin-top: 40px;">Votre panier est vide pour le moment.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total estimé :</span>
+                <span id="cartTotalPrice">0 Rs</span>
+            </div>
+            <button class="btn-primary" style="width: 100%;" onclick="checkoutWhatsApp()">
+                Commander via WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Article ajouté au panier !</span>
+    </div>
+
+    <!-- =========================================
+         JAVASCRIPT COMPLET
+         ========================================= -->
+    <script>
+        const products = [
+            { id: 1,  category: "Pantalon", name: "Pantalon Beige Chino", price: 250, img: "img/PANT1.jpeg" },
+            { id: 2,  category: "Pantalon", name: "Pantalon Jean #1 (Bleu Vintage)", price: 280, img: "img/PANT2.jpeg" },
+            { id: 3,  category: "Pantalon", name: "Pantalon Jean #2 (Style Cargo)", price: 300, img: "img/PANT3.jpeg" },
+            { id: 4,  category: "Pantalon", name: "Pantalon Jean #3 (Denim Clair)", price: 250, img: "img/PANT4.jpeg" },
+            { id: 5,  category: "Pantalon", name: "Pantalon Jean #4 (Style Relax 1)", price: 270, img: "img/PANT5.jpeg" },
+            { id: 6,  category: "Pantalon", name: "Pantalon Jean #5 (Style Relax 2)", price: 260, img: "img/PANT6.jpeg" },
+            { id: 7,  category: "Haut",     name: "Haut Grenat Élégant", price: 180, img: "img/HAUT.jpeg" },
+            { id: 8,  category: "Short",    name: "Short Jean Estival", price: 200, img: "img/SHORT1.jpeg" },
+            { id: 9,  category: "Short",    name: "Short Blanc Coton", price: 190, img: "img/SHORT3.jpeg" },
+            { id: 10, category: "Jupe",     name: "Jupe Blanche Fluide", price: 220, img: "img/JUPE1.jpeg" },
+            { id: 11, category: "Jupe",     name: "Short Jean Classique", price: 230, img: "img/SHORT2.jpeg" }
+        ];
+
+        let currentIndex = 0;
+        let cart = [];
+
+        const stage = document.getElementById('carouselStage');
+        const dotsContainer = document.getElementById('carouselDots');
+        const centerAddBtn = document.getElementById('centerAddToCartBtn');
+        const centerBtnLabel = document.getElementById('centerBtnLabel');
+        const cartCountEl = document.getElementById('cartCount');
+        const drawerCountEl = document.getElementById('drawerCount');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const cartTotalPriceEl = document.getElementById('cartTotalPrice');
+
+        function isInCart(productId) {
+            return cart.some(item => item.id === productId);
+        }
+
+        function updateCenterButton() {
+            const activeProduct = products[currentIndex];
+            if (!centerAddBtn) return;
+
+            if (isInCart(activeProduct.id)) {
+                centerBtnLabel.textContent = "Déjà dans le panier (Pièce unique)";
+                centerAddBtn.disabled = true;
+                centerAddBtn.style.opacity = "0.75";
+                centerAddBtn.style.cursor = "not-allowed";
+            } else {
+                centerBtnLabel.textContent = `Ajouter au panier (${activeProduct.price} Rs)`;
+                centerAddBtn.disabled = false;
+                centerAddBtn.style.opacity = "1";
+                centerAddBtn.style.cursor = "pointer";
+            }
+        }
+
+        function initCarousel() {
+            products.forEach((product, idx) => {
+                const card = document.createElement('div');
+                card.className = 'carousel-card';
+                card.dataset.index = idx;
+                card.innerHTML = `
+                    <img src="${product.img}" alt="${product.name}">
+                    <div class="card-overlay">
+                        <span class="card-category">${product.category}</span>
+                        <h3 class="card-title">${product.name}</h3>
+                        <span class="card-price">${product.price} Rs</span>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    if (currentIndex !== idx) {
+                        currentIndex = idx;
+                        updateCarousel();
+                    }
+                });
+                stage.appendChild(card);
+
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.addEventListener('click', () => {
+                    currentIndex = idx;
+                    updateCarousel();
+                });
+                dotsContainer.appendChild(dot);
+            });
+
+            updateCarousel();
+        }
+
+        // Espacement 3D adaptatif selon la largeur d'écran
+        function getCarouselSpacing() {
+            const w = window.innerWidth;
+            if (w <= 480) {
+                return { step1: 125, step2: 215, hidden: 290 };
+            }
+            if (w <= 768) {
+                return { step1: 175, step2: 310, hidden: 420 };
+            }
+            if (w <= 1100) {
+                return { step1: 215, step2: 380, hidden: 520 };
+            }
+            return { step1: 255, step2: 450, hidden: 600 };
+        }
+
+        function updateCarousel() {
+            const cards = document.querySelectorAll('.carousel-card');
+            const dots = document.querySelectorAll('.dot');
+            const total = products.length;
+            const spacing = getCarouselSpacing();
+
+            cards.forEach((card, i) => {
+                let offset = i - currentIndex;
+                if (offset > Math.floor(total / 2)) offset -= total;
+                if (offset < -Math.floor(total / 2)) offset += total;
+
+                const absOffset = Math.abs(offset);
+
+                if (offset === 0) {
+                    card.style.transform = `translateX(0px) scale(1.05) rotateY(0deg)`;
+                    card.style.zIndex = 20;
+                    card.style.opacity = 1;
+                    card.style.filter = 'brightness(1)';
+                } else if (absOffset === 1) {
+                    const sign = offset > 0 ? 1 : -1;
+                    card.style.transform = `translateX(${sign * spacing.step1}px) scale(0.84) rotateY(${-sign * 14}deg)`;
+                    card.style.zIndex = 15;
+                    card.style.opacity = 0.85;
+                    card.style.filter = 'brightness(0.75)';
+                } else if (absOffset === 2) {
+                    const sign = offset > 0 ? 1 : -1;
+                    card.style.transform = `translateX(${sign * spacing.step2}px) scale(0.68) rotateY(${-sign * 24}deg)`;
+                    card.style.zIndex = 10;
+                    card.style.opacity = 0.45;
+                    card.style.filter = 'brightness(0.5)';
+                } else {
+                    const sign = offset > 0 ? 1 : -1;
+                    card.style.transform = `translateX(${sign * spacing.hidden}px) scale(0.55)`;
+                    card.style.zIndex = 1;
+                    card.style.opacity = 0;
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+
+            updateCenterButton();
+        }
+
+        // Recalcul automatique lors du redimensionnement ou de la rotation d'écran
+        window.addEventListener('resize', updateCarousel);
+
+        // Glissement tactile (swipe) sur mobile / tablette
+        let touchStartX = 0;
+        stage.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+
+        stage.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const deltaX = touchEndX - touchStartX;
+            if (Math.abs(deltaX) > 40) {
+                if (deltaX < 0) {
+                    currentIndex = (currentIndex + 1) % products.length;
+                } else {
+                    currentIndex = (currentIndex - 1 + products.length) % products.length;
+                }
+                updateCarousel();
+            }
+        }, { passive: true });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + products.length) % products.length;
+            updateCarousel();
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % products.length;
+            updateCarousel();
+        });
+
+        document.getElementById('centerAddToCartBtn').addEventListener('click', () => {
+            const selectedProduct = products[currentIndex];
+            addToCart(selectedProduct);
+        });
+
+        function addToCart(product) {
+            if (isInCart(product.id)) {
+                showToast(`"${product.name}" est une pièce unique déjà dans le panier !`);
+                updateCenterButton();
+                return;
+            }
+
+            cart.push({ ...product, uid: product.id });
+            updateCartUI();
+            updateCenterButton();
+            showToast(`"${product.name}" ajouté au panier !`);
+
+            cartCountEl.classList.remove('bump');
+            void cartCountEl.offsetWidth;
+            cartCountEl.classList.add('bump');
+        }
+
+        function removeFromCart(uid) {
+            cart = cart.filter(item => item.uid !== uid);
+            updateCartUI();
+            updateCenterButton();
+        }
+
+        function updateCartUI() {
+            cartCountEl.textContent = cart.length;
+            drawerCountEl.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `<p style="text-align:center; color: var(--text-muted); margin-top: 40px;">Votre panier est vide pour le moment.</p>`;
+                cartTotalPriceEl.textContent = '0 Rs';
+                return;
+            }
+
+            let total = 0;
+            cartItemsContainer.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <span>${item.price} Rs • Pièce unique</span>
+                        </div>
+                        <button class="remove-item-btn" onclick="removeFromCart(${item.uid})" title="Retirer">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            cartTotalPriceEl.textContent = `${total} Rs`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartBackdrop = document.getElementById('cartBackdrop');
+
+        document.getElementById('openCartBtn').addEventListener('click', () => {
+            cartDrawer.classList.add('open');
+            cartBackdrop.classList.add('open');
+        });
+
+        function closeCart() {
+            cartDrawer.classList.remove('open');
+            cartBackdrop.classList.remove('open');
+        }
+
+        document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+        cartBackdrop.addEventListener('click', closeCart);
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Votre panier est vide !");
+                return;
+            }
+            const list = cart.map((item, i) => `${i + 1}. ${item.name} (${item.price} Rs)`).join('%0A');
+            const total = cart.reduce((acc, item) => acc + item.price, 0);
+            const message = `Bonjour REWEAR ! Je souhaite commander :%0A${list}%0A%0ATotal : ${total} Rs`;
+            window.open(`https://wa.me/261322517017?text=${message}`, '_blank');
+        }
+
+        initCarousel();
+    </script>
+</body>
+</html>
